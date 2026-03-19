@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { getRecentDiaries } from "@/server/queries/diary";
-import { ArrowLeft, MapPin, User, Calendar, Hash, BookOpen, ChevronRight, Cloud } from "lucide-react";
+import { ArrowLeft, MapPin, User, Calendar, Hash, BookOpen, ChevronRight, Cloud, Receipt } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -61,9 +61,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             )}
           </div>
 
-          <Button asChild className="w-full h-12 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold">
-            <Link href={`/dashboard/${id}/diary/today`}>Open today&apos;s diary</Link>
-          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button asChild className="h-12 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold">
+              <Link href={`/dashboard/${id}/diary/today`}>Today&apos;s diary</Link>
+            </Button>
+            <Button asChild variant="outline" className="h-12 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white">
+              <Link href={`/dashboard/${id}/costs`}>
+                <Receipt className="h-4 w-4 mr-2" />
+                Job costs
+              </Link>
+            </Button>
+          </div>
 
           {recentDiaries.length > 0 && (
             <section className="space-y-2">
