@@ -23,3 +23,19 @@ export async function getDiaryWithEntries(
 
 export type DiaryWithEntries = Awaited<ReturnType<typeof getDiaryWithEntries>>;
 export type DiaryEntry = NonNullable<DiaryWithEntries>["entries"][number];
+
+export async function getRecentDiaries(projectId: string, organisationId: string, limit = 30) {
+  return prisma.siteDiary.findMany({
+    where: { projectId, organisationId },
+    orderBy: { date: "desc" },
+    take: limit,
+    select: {
+      id: true,
+      date: true,
+      weather: true,
+      _count: { select: { entries: true } },
+    },
+  });
+}
+
+export type RecentDiary = Awaited<ReturnType<typeof getRecentDiaries>>[number];
