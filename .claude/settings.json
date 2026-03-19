@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "npm run dev",
+      "npm run build",
+      "npm run lint",
+      "npx vitest",
+      "npx vitest run",
+      "npx playwright test",
+      "npx prisma migrate dev",
+      "npx prisma db push",
+      "npx prisma studio",
+      "npx prisma generate",
+      "npx prettier --write ."
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx prettier --write . || true"
+          }
+        ]
+      }
+    ]
+  }
+}
