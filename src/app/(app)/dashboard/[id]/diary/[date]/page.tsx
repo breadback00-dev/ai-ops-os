@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getDiaryWithEntries } from "@/server/queries/diary";
 import { EntryCard } from "@/components/diary/entry-card";
 import { AddEntryForm } from "@/components/diary/add-entry-form";
-import { ArrowLeft, Cloud, BookOpen } from "lucide-react";
+import { ArrowLeft, Cloud, BookOpen, Download } from "lucide-react";
 import Link from "next/link";
 
 function formatDate(dateStr: string) {
@@ -75,6 +75,17 @@ export default async function DiaryPage({
                 {formatDate(date)}
               </h1>
             </div>
+            {diary && totalEntries > 0 && (
+              <a
+                href={`/api/pdf/diary/${diary.id}`}
+                download
+                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg px-3 py-1.5 transition-colors shrink-0"
+                title="Download PDF"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">PDF</span>
+              </a>
+            )}
           </div>
 
           {/* Weather row */}
