@@ -1,0 +1,274 @@
+// AI Ops OS — Prisma Schema
+// Multi-tenant: every table with tenant data includes organisationId
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// AUTH (NextAuth.js v5 required tables)
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts    Account[]
+  sessions    Session[]
+  memberships OrganisationMember[]
+
+  @@map("users")
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ---------------------------------------------------------------------------
+// MULTI-TENANCY
+// ---------------------------------------------------------------------------
+
+model Organisation {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members  OrganisationMember[]
+  projects Project[]
+  workers  Worker[]
+
+  @@map("organisations")
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+model OrganisationMember {
+  id             String     @id @default(cuid())
+  organisationId String
+  userId         String
+  role           MemberRole @default(MEMBER)
+  createdAt      DateTime   @default(now())
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organisationId, userId])
+  @@map("organisation_members")
+}
+
+// ---------------------------------------------------------------------------
+// CONSTRUCTION DOMAIN
+// ---------------------------------------------------------------------------
+
+enum ProjectStatus {
+  ACTIVE
+  COMPLETED
+  ON_HOLD
+  ARCHIVED
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  organisationId String
+  name           String
+  reference      String?
+  clientName     String?
+  siteAddress    String?
+  startDate      DateTime?
+  endDate        DateTime?
+  status         ProjectStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  diaries      SiteDiary[]
+  costItems    CostItem[]
+
+  @@index([organisationId])
+  @@map("projects")
+}
+
+model Worker {
+  id             String   @id @default(cuid())
+  organisationId String
+  name           String
+  role           String?
+  createdAt      DateTime @default(now())
+
+  organisation Organisation    @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  diaryEntries SiteDiaryEntry[]
+
+  @@index([organisationId])
+  @@map("workers")
+}
+
+// ---------------------------------------------------------------------------
+// SITE DIARY
+// ---------------------------------------------------------------------------
+
+enum DiaryCategory {
+  WORK_CARRIED_OUT
+  PLANT_AND_EQUIPMENT
+  DELIVERIES
+  HEALTH_AND_SAFETY
+  VISITORS
+  DELAYS
+  INSTRUCTIONS_RECEIVED
+  OTHER
+}
+
+model SiteDiary {
+  id             String   @id @default(cuid())
+  organisationId String
+  projectId      String
+  date           DateTime @db.Date
+  weather        String?
+  summary        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project   Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  entries   SiteDiaryEntry[]
+  documents GeneratedDocument[]
+
+  @@unique([projectId, date])
+  @@index([organisationId])
+  @@map("site_diaries")
+}
+
+model SiteDiaryEntry {
+  id             String        @id @default(cuid())
+  organisationId String
+  siteDiaryId    String
+  workerId       String?
+  category       DiaryCategory
+  notes          String
+  aiEnhanced     String?
+  createdAt      DateTime      @default(now())
+
+  siteDiary SiteDiary @relation(fields: [siteDiaryId], references: [id], onDelete: Cascade)
+  worker    Worker?   @relation(fields: [workerId], references: [id])
+
+  @@index([organisationId])
+  @@map("site_diary_entries")
+}
+
+// ---------------------------------------------------------------------------
+// JOB COSTING
+// ---------------------------------------------------------------------------
+
+enum CostCategory {
+  LABOUR
+  MATERIALS
+  PLANT
+  SUBCONTRACTOR
+  OVERHEAD
+  OTHER
+}
+
+model CostItem {
+  id             String       @id @default(cuid())
+  organisationId String
+  projectId      String
+  description    String
+  category       CostCategory
+  quantity       Decimal      @db.Decimal(10, 2)
+  unit           String?
+  unitCost       Decimal      @db.Decimal(10, 2)
+  total          Decimal      @db.Decimal(10, 2)
+  date           DateTime     @db.Date
+  invoiceRef     String?
+  createdAt      DateTime     @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([organisationId])
+  @@map("cost_items")
+}
+
+// ---------------------------------------------------------------------------
+// GENERATED DOCUMENTS
+// ---------------------------------------------------------------------------
+
+enum DocumentType {
+  SITE_DIARY_PDF
+  CDM_CONSTRUCTION_PHASE_PLAN
+  JOB_COST_REPORT
+  CLIENT_UPDATE
+}
+
+enum DocStatus {
+  PENDING
+  GENERATING
+  READY
+  FAILED
+}
+
+model GeneratedDocument {
+  id             String       @id @default(cuid())
+  organisationId String
+  siteDiaryId    String?
+  type           DocumentType
+  status         DocStatus    @default(PENDING)
+  storageKey     String?
+  createdAt      DateTime     @default(now())
+
+  siteDiary SiteDiary? @relation(fields: [siteDiaryId], references: [id])
+
+  @@index([organisationId])
+  @@map("generated_documents")
+}
