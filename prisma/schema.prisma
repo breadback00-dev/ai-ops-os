@@ -133,9 +133,10 @@ model Project {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
-  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  organisation Organisation       @relation(fields: [organisationId], references: [id], onDelete: Cascade)
   diaries      SiteDiary[]
   costItems    CostItem[]
+  documents    GeneratedDocument[]
 
   @@index([organisationId])
   @@map("projects")
@@ -260,14 +261,18 @@ enum DocStatus {
 model GeneratedDocument {
   id             String       @id @default(cuid())
   organisationId String
+  projectId      String?
   siteDiaryId    String?
   type           DocumentType
   status         DocStatus    @default(PENDING)
+  content        Json?
   storageKey     String?
   createdAt      DateTime     @default(now())
 
+  project   Project?   @relation(fields: [projectId], references: [id], onDelete: Cascade)
   siteDiary SiteDiary? @relation(fields: [siteDiaryId], references: [id])
 
   @@index([organisationId])
+  @@index([projectId])
   @@map("generated_documents")
 }
