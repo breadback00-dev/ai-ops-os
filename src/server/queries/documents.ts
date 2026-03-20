@@ -1,6 +1,9 @@
 import { prisma } from "@/lib/prisma";
 
-export async function getDocumentsForProject(projectId: string, organisationId: string) {
+export async function getDocumentsForProject(
+  projectId: string,
+  organisationId: string,
+) {
   return prisma.generatedDocument.findMany({
     where: { projectId, organisationId },
     orderBy: { createdAt: "desc" },
@@ -13,4 +16,6 @@ export async function getDocumentsForProject(projectId: string, organisationId: 
   });
 }
 
-export type ProjectDocument = Awaited<ReturnType<typeof getDocumentsForProject>>[number];
+export type ProjectDocument = Awaited<
+  ReturnType<typeof getDocumentsForProject>
+>[number];

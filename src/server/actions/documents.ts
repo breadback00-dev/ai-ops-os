@@ -15,7 +15,7 @@ const cppSchema = z.object({
       id: z.string(),
       title: z.string(),
       content: z.string(),
-    })
+    }),
   ),
 });
 
@@ -32,8 +32,12 @@ export async function generateCDMPlan(projectId: string) {
     prisma.project.findFirst({
       where: { id: projectId, organisationId: orgId },
       select: {
-        name: true, reference: true, clientName: true,
-        siteAddress: true, startDate: true, endDate: true,
+        name: true,
+        reference: true,
+        clientName: true,
+        siteAddress: true,
+        startDate: true,
+        endDate: true,
       },
     }),
     prisma.organisation.findUnique({
@@ -44,10 +48,22 @@ export async function generateCDMPlan(projectId: string) {
       where: {
         organisationId: orgId,
         siteDiary: { projectId },
-        category: { in: ["HEALTH_AND_SAFETY", "INSTRUCTIONS_RECEIVED", "DELAYS", "VISITORS"] },
+        category: {
+          in: [
+            "HEALTH_AND_SAFETY",
+            "INSTRUCTIONS_RECEIVED",
+            "DELAYS",
+            "VISITORS",
+          ],
+        },
       },
       orderBy: { createdAt: "asc" },
-      select: { category: true, notes: true, aiEnhanced: true, createdAt: true },
+      select: {
+        category: true,
+        notes: true,
+        aiEnhanced: true,
+        createdAt: true,
+      },
       take: 100,
     }),
   ]);
@@ -74,7 +90,11 @@ export async function generateCDMPlan(projectId: string) {
       .join("\n");
 
     const startDateStr = project.startDate
-      ? project.startDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+      ? project.startDate.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
       : "Not specified";
 
     const { object } = await generateObject({

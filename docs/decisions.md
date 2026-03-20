@@ -1,9 +1,11 @@
 # Architectural Decision Records
 
 ## ADR-001: Tech Stack Selection (2026-03-19)
+
 **Decision:** Next.js 16 (App Router) + TypeScript strict, PostgreSQL via Neon, Prisma ORM, NextAuth.js v5 (custom multi-tenancy), Trigger.dev v3, Vercel AI SDK + Claude, Cloudflare R2, Tailwind + shadcn/ui, Serwist PWA, Resend, Sentry, Vercel.
 
 **Rationale:**
+
 - Single full-stack repo reduces operational complexity for solo dev
 - Neon chosen over Supabase: cheaper, better Prisma DX, no auth lock-in
 - Cloudflare R2 chosen over AWS S3: zero egress costs (PDFs/photos add up)

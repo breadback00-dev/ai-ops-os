@@ -30,7 +30,11 @@ export async function addDiaryEntry(formData: FormData) {
   // Upsert the diary record for this date
   const diary = await prisma.siteDiary.upsert({
     where: { projectId_date: { projectId, date: dateObj } },
-    create: { projectId, organisationId: session.user.organisationId, date: dateObj },
+    create: {
+      projectId,
+      organisationId: session.user.organisationId,
+      date: dateObj,
+    },
     update: {},
   });
 
@@ -61,11 +65,16 @@ export async function updateWeather(formData: FormData) {
     data: { weather },
   });
 
-  if (projectId && date) revalidatePath(`/dashboard/${projectId}/diary/${date}`);
+  if (projectId && date)
+    revalidatePath(`/dashboard/${projectId}/diary/${date}`);
   return { success: true };
 }
 
-export async function deleteEntry(entryId: string, projectId: string, date: string) {
+export async function deleteEntry(
+  entryId: string,
+  projectId: string,
+  date: string,
+) {
   const session = await auth();
   if (!session?.user?.organisationId) return { error: "Not authenticated" };
 

@@ -1,9 +1,11 @@
 # Key Facts (ports, env vars, external services)
 
 ## Dev Server
+
 - Port: 3000 (default Next.js)
 
 ## Required Environment Variables
+
 ```
 # Database
 DATABASE_URL=               # Neon PostgreSQL connection string (pooled)
@@ -33,6 +35,7 @@ NEXT_PUBLIC_SENTRY_DSN=
 ```
 
 ## External Services
+
 - Database: Neon (neon.tech)
 - Auth: NextAuth.js v5
 - Background jobs: Trigger.dev v3

@@ -17,4 +17,6 @@ export async function getProjectsByOrg(organisationId: string) {
   });
 }
 
-export type ProjectSummary = Awaited<ReturnType<typeof getProjectsByOrg>>[number];
+export type ProjectSummary = Awaited<
+  ReturnType<typeof getProjectsByOrg>
+>[number];

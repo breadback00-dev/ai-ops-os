@@ -46,9 +46,17 @@ function buildWeatherText(data: Record<string, unknown>): string {
   }
 }
 
-export function WeatherAutoFill({ diaryId, currentWeather, projectId, date, siteAddress }: Props) {
+export function WeatherAutoFill({
+  diaryId,
+  currentWeather,
+  projectId,
+  date,
+  siteAddress,
+}: Props) {
   const [state, setState] = useState<WeatherState>(
-    currentWeather ? { status: "done", text: currentWeather } : { status: "idle" }
+    currentWeather
+      ? { status: "done", text: currentWeather }
+      : { status: "idle" },
   );
 
   useEffect(() => {
@@ -70,7 +78,10 @@ export function WeatherAutoFill({ diaryId, currentWeather, projectId, date, site
       .then((data: Record<string, unknown>) => {
         if (cancelled) return;
         const text = buildWeatherText(data);
-        if (!text) { setState({ status: "error" }); return; }
+        if (!text) {
+          setState({ status: "error" });
+          return;
+        }
 
         setState({ status: "done", text });
 
@@ -81,15 +92,19 @@ export function WeatherAutoFill({ diaryId, currentWeather, projectId, date, site
           fd.set("weather", text);
           fd.set("projectId", projectId);
           fd.set("date", date);
-          updateWeather(fd).catch(() => {/* best-effort */});
+          updateWeather(fd).catch(() => {
+            /* best-effort */
+          });
         }
       })
       .catch(() => {
         if (!cancelled) setState({ status: "error" });
       });
 
-    return () => { cancelled = true; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (state.status === "idle") return null;

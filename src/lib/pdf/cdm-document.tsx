@@ -42,7 +42,12 @@ const styles = StyleSheet.create({
   headerOrgName: { fontSize: 16, fontFamily: "Helvetica-Bold", color: DARK },
   headerTagline: { fontSize: 8, color: LIGHT, marginTop: 2 },
   headerRight: { alignItems: "flex-end" },
-  headerDocTitle: { fontSize: 13, fontFamily: "Helvetica-Bold", color: AMBER, textTransform: "uppercase" },
+  headerDocTitle: {
+    fontSize: 13,
+    fontFamily: "Helvetica-Bold",
+    color: AMBER,
+    textTransform: "uppercase",
+  },
   headerDocSub: { fontSize: 8, color: LIGHT, marginTop: 2 },
 
   // ── Info grid ──────────────────────────────────────────────────────
@@ -58,8 +63,18 @@ const styles = StyleSheet.create({
   },
   infoCol: { flex: 1 },
   infoRow: { marginBottom: 6 },
-  infoLabel: { fontSize: 7.5, color: LIGHT, textTransform: "uppercase", letterSpacing: 0.5 },
-  infoValue: { fontSize: 9.5, color: DARK, fontFamily: "Helvetica-Bold", marginTop: 1 },
+  infoLabel: {
+    fontSize: 7.5,
+    color: LIGHT,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
+  infoValue: {
+    fontSize: 9.5,
+    color: DARK,
+    fontFamily: "Helvetica-Bold",
+    marginTop: 1,
+  },
 
   // ── CDM notice ─────────────────────────────────────────────────────
   cdmNotice: {
@@ -126,11 +141,17 @@ interface Props {
 
 export function CdmDocument({ orgName, project, content, generatedAt }: Props) {
   const startStr = project.startDate
-    ? project.startDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+    ? project.startDate.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
     : "Not specified";
 
   const generatedStr = generatedAt.toLocaleDateString("en-GB", {
-    day: "numeric", month: "long", year: "numeric",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
   });
 
   return (
@@ -199,10 +220,11 @@ export function CdmDocument({ orgName, project, content, generatedAt }: Props) {
         {/* CDM compliance notice */}
         <View style={styles.cdmNotice}>
           <Text style={styles.cdmNoticeText}>
-            This Construction Phase Plan has been prepared in accordance with the Construction (Design and
-            Management) Regulations 2015. It must be reviewed and updated throughout the construction phase
-            as the work progresses. This is an AI-assisted draft and must be reviewed by a competent person
-            before use.
+            This Construction Phase Plan has been prepared in accordance with
+            the Construction (Design and Management) Regulations 2015. It must
+            be reviewed and updated throughout the construction phase as the
+            work progresses. This is an AI-assisted draft and must be reviewed
+            by a competent person before use.
           </Text>
         </View>
 
@@ -224,7 +246,9 @@ export function CdmDocument({ orgName, project, content, generatedAt }: Props) {
           </Text>
           <Text
             style={styles.footerText}
-            render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+            render={({ pageNumber, totalPages }) =>
+              `Page ${pageNumber} of ${totalPages}`
+            }
           />
         </View>
       </Page>

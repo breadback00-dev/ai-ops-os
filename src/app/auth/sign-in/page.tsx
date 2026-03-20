@@ -5,7 +5,13 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { HardHat, Mail, Chrome } from "lucide-react";
 
 export default function SignInPage() {
@@ -29,9 +35,12 @@ export default function SignInPage() {
           <div className="bg-amber-500 rounded-xl p-3">
             <HardHat className="h-8 w-8 text-zinc-950" />
           </div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">AI Ops OS</h1>
+          <h1 className="text-2xl font-bold text-white tracking-tight">
+            AI Ops OS
+          </h1>
           <p className="text-zinc-400 text-sm text-center">
-            Site diaries, job costing &amp; compliance — built for UK construction
+            Site diaries, job costing &amp; compliance — built for UK
+            construction
           </p>
         </div>
 
@@ -52,8 +61,9 @@ export default function SignInPage() {
                   <Mail className="h-6 w-6 text-amber-500" />
                 </div>
                 <p className="text-zinc-300 text-sm text-center">
-                  We sent a magic link to <span className="text-white font-medium">{email}</span>.
-                  Click it to sign in.
+                  We sent a magic link to{" "}
+                  <span className="text-white font-medium">{email}</span>. Click
+                  it to sign in.
                 </p>
                 <Button
                   variant="ghost"

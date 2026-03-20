@@ -26,7 +26,7 @@ export function BottomNav() {
               href={href}
               className={cn(
                 "flex flex-1 flex-col items-center justify-center gap-1 text-xs transition-colors",
-                active ? "text-amber-500" : "text-zinc-400 hover:text-zinc-200"
+                active ? "text-amber-500" : "text-zinc-400 hover:text-zinc-200",
               )}
             >
               <Icon className="h-5 w-5" />

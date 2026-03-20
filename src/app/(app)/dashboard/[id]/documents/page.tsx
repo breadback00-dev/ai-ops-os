@@ -3,15 +3,39 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { getDocumentsForProject } from "@/server/queries/documents";
 import { GenerateCppButton } from "@/components/documents/generate-cpp-button";
-import { ArrowLeft, Download, FileText, Loader2, AlertCircle, CheckCircle2, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  Download,
+  FileText,
+  Loader2,
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 const statusConfig = {
-  PENDING:    { icon: Clock,        label: "Pending",    class: "bg-zinc-500/10 text-zinc-400 border-zinc-700" },
-  GENERATING: { icon: Loader2,      label: "Generating", class: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  READY:      { icon: CheckCircle2, label: "Ready",      class: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  FAILED:     { icon: AlertCircle,  label: "Failed",     class: "bg-red-500/10 text-red-400 border-red-500/20" },
+  PENDING: {
+    icon: Clock,
+    label: "Pending",
+    class: "bg-zinc-500/10 text-zinc-400 border-zinc-700",
+  },
+  GENERATING: {
+    icon: Loader2,
+    label: "Generating",
+    class: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  },
+  READY: {
+    icon: CheckCircle2,
+    label: "Ready",
+    class: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  },
+  FAILED: {
+    icon: AlertCircle,
+    label: "Failed",
+    class: "bg-red-500/10 text-red-400 border-red-500/20",
+  },
 };
 
 export default async function DocumentsPage({
@@ -32,7 +56,9 @@ export default async function DocumentsPage({
 
   if (!project) notFound();
 
-  const cppDocs = documents.filter((d) => d.type === "CDM_CONSTRUCTION_PHASE_PLAN");
+  const cppDocs = documents.filter(
+    (d) => d.type === "CDM_CONSTRUCTION_PHASE_PLAN",
+  );
 
   return (
     <div className="flex flex-col min-h-full">
@@ -53,14 +79,16 @@ export default async function DocumentsPage({
 
       <div className="flex-1 px-4 py-6 md:px-6">
         <div className="max-w-3xl mx-auto space-y-8">
-
           {/* Generate section */}
           <section className="space-y-4">
             <div>
-              <h2 className="text-sm font-semibold text-zinc-300">Construction Phase Plan</h2>
+              <h2 className="text-sm font-semibold text-zinc-300">
+                Construction Phase Plan
+              </h2>
               <p className="text-xs text-zinc-500 mt-1">
-                AI drafts a CDM 2015-compliant CPP using your project details and site diary records.
-                Review and edit before use — not a substitute for professional advice.
+                AI drafts a CDM 2015-compliant CPP using your project details
+                and site diary records. Review and edit before use — not a
+                substitute for professional advice.
               </p>
             </div>
             <GenerateCppButton projectId={projectId} />
@@ -77,7 +105,9 @@ export default async function DocumentsPage({
                   const cfg = statusConfig[doc.status] ?? statusConfig.PENDING;
                   const StatusIcon = cfg.icon;
                   const formatted = doc.createdAt.toLocaleDateString("en-GB", {
-                    day: "numeric", month: "short", year: "numeric",
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
                   });
                   return (
                     <li
@@ -86,11 +116,20 @@ export default async function DocumentsPage({
                     >
                       <FileText className="h-4 w-4 text-zinc-600 shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-zinc-200">Construction Phase Plan</p>
-                        <p className="text-xs text-zinc-500 mt-0.5">Generated {formatted}</p>
+                        <p className="text-sm text-zinc-200">
+                          Construction Phase Plan
+                        </p>
+                        <p className="text-xs text-zinc-500 mt-0.5">
+                          Generated {formatted}
+                        </p>
                       </div>
-                      <Badge variant="outline" className={`shrink-0 text-xs ${cfg.class}`}>
-                        <StatusIcon className={`h-3 w-3 mr-1 ${doc.status === "GENERATING" ? "animate-spin" : ""}`} />
+                      <Badge
+                        variant="outline"
+                        className={`shrink-0 text-xs ${cfg.class}`}
+                      >
+                        <StatusIcon
+                          className={`h-3 w-3 mr-1 ${doc.status === "GENERATING" ? "animate-spin" : ""}`}
+                        />
                         {cfg.label}
                       </Badge>
                       {doc.status === "READY" && (
@@ -112,9 +151,16 @@ export default async function DocumentsPage({
 
           {/* Coming soon */}
           <section className="space-y-3">
-            <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-1">Coming soon</h2>
+            <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-1">
+              Coming soon
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {["Job Cost Report", "Client Progress Update", "H&S File Summary", "Risk Assessment"].map((name) => (
+              {[
+                "Job Cost Report",
+                "Client Progress Update",
+                "H&S File Summary",
+                "Risk Assessment",
+              ].map((name) => (
                 <div
                   key={name}
                   className="flex items-center gap-3 bg-zinc-900/50 border border-zinc-800 rounded-xl px-4 py-3 opacity-50"
@@ -125,7 +171,6 @@ export default async function DocumentsPage({
               ))}
             </div>
           </section>
-
         </div>
       </div>
     </div>

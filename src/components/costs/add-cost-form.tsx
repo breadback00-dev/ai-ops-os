@@ -49,7 +49,10 @@ export function AddCostForm({ projectId }: { projectId: string }) {
 
     startTransition(async () => {
       const result = await addCostItem(data);
-      if (result?.error) { setError(result.error); return; }
+      if (result?.error) {
+        setError(result.error);
+        return;
+      }
       reset();
       setOpen(false);
     });
@@ -73,10 +76,16 @@ export function AddCostForm({ projectId }: { projectId: string }) {
 
   return (
     <div className="border-t border-zinc-800 bg-zinc-950 px-4 py-4 md:px-6">
-      <form ref={formRef} onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-3">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="max-w-3xl mx-auto space-y-3"
+      >
         {/* Description */}
         <div className="space-y-1.5">
-          <Label className="text-zinc-400 text-xs">Description <span className="text-amber-500">*</span></Label>
+          <Label className="text-zinc-400 text-xs">
+            Description <span className="text-amber-500">*</span>
+          </Label>
           <Input
             name="description"
             required
@@ -89,14 +98,20 @@ export function AddCostForm({ projectId }: { projectId: string }) {
         {/* Category + Date */}
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
-            <Label className="text-zinc-400 text-xs">Category <span className="text-amber-500">*</span></Label>
+            <Label className="text-zinc-400 text-xs">
+              Category <span className="text-amber-500">*</span>
+            </Label>
             <Select value={category} onValueChange={setCategory} required>
               <SelectTrigger className="bg-zinc-900 border-zinc-800 text-white focus:ring-amber-500 h-11">
                 <SelectValue placeholder="Select…" />
               </SelectTrigger>
               <SelectContent className="bg-zinc-900 border-zinc-800">
                 {COST_CATEGORIES.map(({ value, label, icon: Icon, colour }) => (
-                  <SelectItem key={value} value={value} className="text-zinc-200 focus:bg-zinc-800">
+                  <SelectItem
+                    key={value}
+                    value={value}
+                    className="text-zinc-200 focus:bg-zinc-800"
+                  >
                     <span className="flex items-center gap-2">
                       <Icon className={cn("h-3.5 w-3.5", colour)} />
                       {label}
@@ -108,7 +123,9 @@ export function AddCostForm({ projectId }: { projectId: string }) {
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-zinc-400 text-xs">Date <span className="text-amber-500">*</span></Label>
+            <Label className="text-zinc-400 text-xs">
+              Date <span className="text-amber-500">*</span>
+            </Label>
             <Input
               name="date"
               type="date"
@@ -123,7 +140,9 @@ export function AddCostForm({ projectId }: { projectId: string }) {
         {/* Qty + Unit + Unit cost */}
         <div className="grid grid-cols-3 gap-3">
           <div className="space-y-1.5">
-            <Label className="text-zinc-400 text-xs">Quantity <span className="text-amber-500">*</span></Label>
+            <Label className="text-zinc-400 text-xs">
+              Quantity <span className="text-amber-500">*</span>
+            </Label>
             <Input
               name="quantity"
               type="number"
@@ -145,7 +164,9 @@ export function AddCostForm({ projectId }: { projectId: string }) {
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-zinc-400 text-xs">Unit cost £ <span className="text-amber-500">*</span></Label>
+            <Label className="text-zinc-400 text-xs">
+              Unit cost £ <span className="text-amber-500">*</span>
+            </Label>
             <Input
               name="unitCost"
               type="number"
@@ -170,7 +191,9 @@ export function AddCostForm({ projectId }: { projectId: string }) {
 
         {/* Invoice ref */}
         <div className="space-y-1.5">
-          <Label className="text-zinc-400 text-xs">Invoice / ref <span className="text-zinc-600">(optional)</span></Label>
+          <Label className="text-zinc-400 text-xs">
+            Invoice / ref <span className="text-zinc-600">(optional)</span>
+          </Label>
           <Input
             name="invoiceRef"
             placeholder="e.g. INV-0042"
@@ -185,7 +208,10 @@ export function AddCostForm({ projectId }: { projectId: string }) {
             type="button"
             variant="ghost"
             className="flex-1 text-zinc-400 hover:text-white border border-zinc-800"
-            onClick={() => { reset(); setOpen(false); }}
+            onClick={() => {
+              reset();
+              setOpen(false);
+            }}
             disabled={pending}
           >
             <X className="h-4 w-4 mr-1.5" />
@@ -196,7 +222,11 @@ export function AddCostForm({ projectId }: { projectId: string }) {
             className="flex-1 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
             disabled={pending || !category}
           >
-            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add item"}
+            {pending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              "Add item"
+            )}
           </Button>
         </div>
       </form>

@@ -23,14 +23,12 @@ export default async function DashboardPage() {
         <div className="flex items-center justify-between max-w-3xl mx-auto">
           <h1 className="text-lg font-semibold text-white">Projects</h1>
           <Button
-            asChild
+            render={<Link href="/dashboard/new" />}
             size="sm"
             className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
           >
-            <Link href="/dashboard/new">
-              <Plus className="h-4 w-4 mr-1" />
-              New project
-            </Link>
+            <Plus className="h-4 w-4 mr-1" />
+            New project
           </Button>
         </div>
       </header>
@@ -51,7 +49,9 @@ export default async function DashboardPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <p className="font-medium text-white truncate">{p.name}</p>
+                          <p className="font-medium text-white truncate">
+                            {p.name}
+                          </p>
                           {p.reference && (
                             <span className="text-xs text-zinc-500 font-mono shrink-0">
                               #{p.reference}
@@ -75,7 +75,10 @@ export default async function DashboardPage() {
                         </div>
 
                         <p className="text-xs text-zinc-600 mt-2">
-                          {p._count.diaries} {p._count.diaries === 1 ? "diary entry" : "diary entries"}
+                          {p._count.diaries}{" "}
+                          {p._count.diaries === 1
+                            ? "diary entry"
+                            : "diary entries"}
                         </p>
                       </div>
 
@@ -106,17 +109,16 @@ function EmptyState() {
       <div className="space-y-1">
         <p className="text-white font-medium">No projects yet</p>
         <p className="text-zinc-500 text-sm max-w-xs">
-          Create your first project to start capturing site diaries and tracking costs.
+          Create your first project to start capturing site diaries and tracking
+          costs.
         </p>
       </div>
       <Button
-        asChild
+        render={<Link href="/dashboard/new" />}
         className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold mt-2"
       >
-        <Link href="/dashboard/new">
-          <Plus className="h-4 w-4 mr-1" />
-          Create first project
-        </Link>
+        <Plus className="h-4 w-4 mr-1" />
+        Create first project
       </Button>
     </div>
   );

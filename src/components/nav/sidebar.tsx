@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderOpen, FileText, Settings, HardHat } from "lucide-react";
+import {
+  BookOpen,
+  FolderOpen,
+  FileText,
+  Settings,
+  HardHat,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -37,7 +43,7 @@ export function Sidebar() {
                 "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors",
                 active
                   ? "bg-amber-500/10 text-amber-500 font-medium"
-                  : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"
+                  : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800",
               )}
             >
               <Icon className="h-4 w-4 flex-shrink-0" />

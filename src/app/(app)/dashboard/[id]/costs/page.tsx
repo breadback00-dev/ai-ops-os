@@ -2,7 +2,11 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import { getCostItems } from "@/server/queries/costs";
-import { getCostCategoryMeta, formatGBP, COST_CATEGORIES } from "@/lib/cost-categories";
+import {
+  getCostCategoryMeta,
+  formatGBP,
+  COST_CATEGORIES,
+} from "@/lib/cost-categories";
 import { CostItemRow } from "@/components/costs/cost-item-row";
 import { AddCostForm } from "@/components/costs/add-cost-form";
 import { ArrowLeft, Receipt } from "lucide-react";
@@ -25,16 +29,19 @@ export default async function CostsPage({
 
   const { items, byCategory, grandTotal, categoryTotals } = await getCostItems(
     projectId,
-    session!.user.organisationId!
+    session!.user.organisationId!,
   );
 
   // Sort category totals by value desc for the summary
-  const sortedCategoryTotals = [...categoryTotals].sort((a, b) => b.total - a.total);
+  const sortedCategoryTotals = [...categoryTotals].sort(
+    (a, b) => b.total - a.total,
+  );
 
   // Category display order matches COST_CATEGORIES
   const categoryOrder = COST_CATEGORIES.map((c) => c.value);
   const sortedCategories = Object.keys(byCategory).sort(
-    (a, b) => categoryOrder.indexOf(a as never) - categoryOrder.indexOf(b as never)
+    (a, b) =>
+      categoryOrder.indexOf(a as never) - categoryOrder.indexOf(b as never),
   );
 
   return (
@@ -59,7 +66,9 @@ export default async function CostsPage({
         <div className="max-w-3xl mx-auto space-y-6">
           {/* Grand total */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Total cost</p>
+            <p className="text-xs text-zinc-500 uppercase tracking-wider mb-1">
+              Total cost
+            </p>
             <p className="text-4xl font-bold text-white tracking-tight">
               {formatGBP(grandTotal)}
             </p>
@@ -89,18 +98,26 @@ export default async function CostsPage({
                         <div className={cn("rounded-md p-1 shrink-0", meta.bg)}>
                           <Icon className={cn("h-3.5 w-3.5", meta.colour)} />
                         </div>
-                        <span className="text-xs text-zinc-400 truncate">{meta.label}</span>
+                        <span className="text-xs text-zinc-400 truncate">
+                          {meta.label}
+                        </span>
                       </div>
-                      <p className="text-base font-bold text-white">{formatGBP(total)}</p>
+                      <p className="text-base font-bold text-white">
+                        {formatGBP(total)}
+                      </p>
                       <div className="space-y-1">
                         <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
                           <div
-                            className={cn("h-full rounded-full transition-all", meta.colour.replace("text-", "bg-"))}
+                            className={cn(
+                              "h-full rounded-full transition-all",
+                              meta.colour.replace("text-", "bg-"),
+                            )}
                             style={{ width: `${pct}%` }}
                           />
                         </div>
                         <p className="text-xs text-zinc-600">
-                          {pct.toFixed(0)}% · {count} {count === 1 ? "item" : "items"}
+                          {pct.toFixed(0)}% · {count}{" "}
+                          {count === 1 ? "item" : "items"}
                         </p>
                       </div>
                     </div>
@@ -129,7 +146,11 @@ export default async function CostsPage({
                   </div>
                   <div className="bg-zinc-900 border border-zinc-800 rounded-xl px-4">
                     {catItems.map((item) => (
-                      <CostItemRow key={item.id} item={item} projectId={projectId} />
+                      <CostItemRow
+                        key={item.id}
+                        item={item}
+                        projectId={projectId}
+                      />
                     ))}
                   </div>
                 </section>
@@ -154,7 +175,8 @@ function EmptyState() {
       <div className="space-y-1">
         <p className="text-white font-medium">No cost items yet</p>
         <p className="text-zinc-500 text-sm max-w-xs">
-          Add labour, materials, plant, and other costs to track your project spend.
+          Add labour, materials, plant, and other costs to track your project
+          spend.
         </p>
       </div>
     </div>

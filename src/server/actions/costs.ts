@@ -18,11 +18,19 @@ export async function addCostItem(formData: FormData) {
   const unitCost = parseFloat(formData.get("unitCost") as string);
   const invoiceRef = (formData.get("invoiceRef") as string)?.trim() || null;
 
-  if (!description || !category || !dateRaw || isNaN(quantity) || isNaN(unitCost)) {
+  if (
+    !description ||
+    !category ||
+    !dateRaw ||
+    isNaN(quantity) ||
+    isNaN(unitCost)
+  ) {
     return { error: "Please fill in all required fields" };
   }
   if (quantity <= 0 || unitCost < 0) {
-    return { error: "Quantity must be positive and unit cost cannot be negative" };
+    return {
+      error: "Quantity must be positive and unit cost cannot be negative",
+    };
   }
 
   // Verify project belongs to org

@@ -26,7 +26,11 @@ export default async function DiaryPage({
   });
   if (!project) notFound();
 
-  const diary = await getDiaryWithEntries(projectId, session!.user.organisationId!, date);
+  const diary = await getDiaryWithEntries(
+    projectId,
+    session!.user.organisationId!,
+    date,
+  );
 
   const grouped = (diary?.entries ?? []).reduce<Record<string, DiaryEntry[]>>(
     (acc, entry) => {
@@ -34,7 +38,7 @@ export default async function DiaryPage({
       acc[entry.category].push(entry);
       return acc;
     },
-    {}
+    {},
   );
 
   const totalEntries = diary?.entries.length ?? 0;
@@ -52,7 +56,9 @@ export default async function DiaryPage({
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
-            <p className="flex-1 text-sm text-zinc-400 truncate font-medium">{project.name}</p>
+            <p className="flex-1 text-sm text-zinc-400 truncate font-medium">
+              {project.name}
+            </p>
             {diary && totalEntries > 0 && (
               <a
                 href={`/api/pdf/diary/${diary.id}`}
@@ -95,7 +101,12 @@ export default async function DiaryPage({
                     .replace(/\b\w/g, (c) => c.toUpperCase())}
                 </h2>
                 {entries.map((entry) => (
-                  <EntryCard key={entry.id} entry={entry} projectId={projectId} date={date} />
+                  <EntryCard
+                    key={entry.id}
+                    entry={entry}
+                    projectId={projectId}
+                    date={date}
+                  />
                 ))}
               </section>
             ))
@@ -118,7 +129,8 @@ function EmptyDiary() {
       <div className="space-y-1">
         <p className="text-white font-medium">No entries yet</p>
         <p className="text-zinc-500 text-sm max-w-xs">
-          Tap &quot;Add entry&quot; below to start recording today&apos;s site activity.
+          Tap &quot;Add entry&quot; below to start recording today&apos;s site
+          activity.
         </p>
       </div>
     </div>

@@ -52,7 +52,7 @@ export function DiaryDateNav({
           "[color-scheme:dark]",
           // Hide the native date picker icon on most browsers, keep it tappable
           "w-[6.5rem]",
-          isToday ? "text-amber-400" : "text-zinc-300"
+          isToday ? "text-amber-400" : "text-zinc-300",
         )}
         aria-label="Jump to date"
       />
@@ -65,7 +65,7 @@ export function DiaryDateNav({
           "p-1.5 rounded-lg transition-colors",
           isToday
             ? "text-zinc-700 cursor-not-allowed"
-            : "text-zinc-400 hover:text-white hover:bg-zinc-800"
+            : "text-zinc-400 hover:text-white hover:bg-zinc-800",
         )}
         aria-label="Next day"
       >

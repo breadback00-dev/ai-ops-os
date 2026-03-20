@@ -44,7 +44,8 @@ export function GenerateCppButton({ projectId }: { projectId: string }) {
       </Button>
       {pending && (
         <p className="text-xs text-zinc-500">
-          AI is drafting your CDM 2015 Construction Phase Plan — this takes ~15 seconds.
+          AI is drafting your CDM 2015 Construction Phase Plan — this takes ~15
+          seconds.
         </p>
       )}
       {error && <p className="text-xs text-red-400">{error}</p>}

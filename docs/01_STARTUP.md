@@ -87,6 +87,7 @@ Create a `CLAUDE.md` file in the project root. It must be under 200 lines and un
 ```
 
 Adapt this template to the specific project. Do NOT include:
+
 - Personality instructions ("Be a senior engineer")
 - Code style rules that a linter handles (indentation, trailing commas)
 - @-file embeds that load entire files every session
@@ -103,6 +104,7 @@ Run these commands:
 ```
 
 Then download and install the Karpathy Guidelines skill:
+
 - Fetch the SKILL.md from https://github.com/forrestchang/andrej-karpathy-skills
 - Save it to `.claude/skills/karpathy-guidelines/SKILL.md`
 
@@ -123,6 +125,7 @@ Create a `.claude/settings.json` file with:
 2. Pre-allowed permissions for safe commands (the project's test, build, lint, and format commands)
 
 Example structure:
+
 ```json
 {
   "permissions": {
@@ -156,6 +159,7 @@ Adapt commands to match the actual stack.
 ## PHASE 6: FIRST COMMIT
 
 Run:
+
 ```bash
 git add -A
 git commit -m "Initial project setup: scaffolding, CLAUDE.md, skills, hooks, permissions"

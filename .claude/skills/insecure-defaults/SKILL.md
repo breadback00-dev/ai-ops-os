@@ -2,10 +2,10 @@
 name: insecure-defaults
 description: "Detects fail-open insecure defaults (hardcoded secrets, weak auth, permissive security) that allow apps to run insecurely in production. Use when auditing security, reviewing config management, or analyzing environment variable handling."
 allowed-tools:
- - Read
- - Grep
- - Glob
- - Bash
+  - Read
+  - Grep
+  - Glob
+  - Bash
 ---
 
 # Insecure Defaults Detection
@@ -25,6 +25,7 @@ Finds **fail-open** vulnerabilities where apps run insecurely with missing confi
 ## When NOT to Use
 
 Do not use this skill for:
+
 - **Test fixtures** explicitly scoped to test environments (files in `test/`, `spec/`, `__tests__/`)
 - **Example/template files** (`.example`, `.template`, `.sample` suffixes)
 - **Development-only tools** (local Docker Compose for dev, debug scripts)
@@ -47,6 +48,7 @@ When in doubt: trace the code path to determine if the app runs with the default
 ### 1. SEARCH: Project Discovery
 
 Search for patterns in `**/config/`, `**/auth/`, `**/database/`, and env files:
+
 - **Fallback secrets:** `getenv.*\) or ['"]`, `process\.env\.[A-Z_]+ \|\| ['"]`
 - **Hardcoded credentials:** `password.*=.*['"][^'"]{8,}['"]`, `api[_-]?key.*=.*['"][^'"]+['"]`
 - **Weak defaults:** `DEBUG.*=.*true`, `AUTH.*=.*false`, `CORS.*=.*\*`
@@ -55,6 +57,7 @@ Search for patterns in `**/config/`, `**/auth/`, `**/database/`, and env files:
 ### 2. VERIFY: Actual Behavior
 
 For each match, trace the code path:
+
 - When is this code executed? (Startup vs. runtime)
 - What happens if a configuration variable is missing?
 - Is there validation that enforces secure configuration?

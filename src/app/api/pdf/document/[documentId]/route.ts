@@ -8,7 +8,7 @@ import type { CppContent } from "@/server/actions/documents";
 
 export async function GET(
   _req: Request,
-  { params }: { params: Promise<{ documentId: string }> }
+  { params }: { params: Promise<{ documentId: string }> },
 ) {
   const { documentId } = await params;
   const session = await auth();
@@ -17,10 +17,20 @@ export async function GET(
   }
 
   const doc = await prisma.generatedDocument.findFirst({
-    where: { id: documentId, organisationId: session.user.organisationId, status: "READY" },
+    where: {
+      id: documentId,
+      organisationId: session.user.organisationId,
+      status: "READY",
+    },
     include: {
       project: {
-        select: { name: true, reference: true, clientName: true, siteAddress: true, startDate: true },
+        select: {
+          name: true,
+          reference: true,
+          clientName: true,
+          siteAddress: true,
+          startDate: true,
+        },
       },
     },
   });
@@ -41,10 +51,13 @@ export async function GET(
       project: doc.project,
       content,
       generatedAt: doc.createdAt,
-    })
+    }),
   );
 
-  const slug = doc.project.name.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+  const slug = doc.project.name
+    .replace(/\s+/g, "_")
+    .replace(/[^a-zA-Z0-9_-]/g, "")
+    .slice(0, 40);
   const filename = `CPP_${slug}_${doc.createdAt.toISOString().slice(0, 10)}.pdf`;
 
   return new Response(buffer, {

@@ -14,7 +14,7 @@ export async function getCostItems(projectId: string, organisationId: string) {
       acc[item.category].push(item);
       return acc;
     },
-    {} as Record<CostCategory, typeof items>
+    {} as Record<CostCategory, typeof items>,
   );
 
   const grandTotal = items.reduce((sum, item) => sum + Number(item.total), 0);
@@ -28,4 +28,6 @@ export async function getCostItems(projectId: string, organisationId: string) {
   return { items, byCategory, grandTotal, categoryTotals };
 }
 
-export type CostItemRow = Awaited<ReturnType<typeof getCostItems>>["items"][number];
+export type CostItemRow = Awaited<
+  ReturnType<typeof getCostItems>
+>["items"][number];

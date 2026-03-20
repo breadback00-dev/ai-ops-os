@@ -53,7 +53,11 @@ export function AddEntryForm({
   return (
     <div className="border-t border-zinc-800 bg-zinc-950 px-4 py-3 md:px-6">
       {open ? (
-        <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 max-w-3xl mx-auto">
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          className="space-y-3 max-w-3xl mx-auto"
+        >
           {/* Category */}
           <div className="space-y-1.5">
             <Label className="text-zinc-400 text-xs">Category</Label>
@@ -63,7 +67,11 @@ export function AddEntryForm({
               </SelectTrigger>
               <SelectContent className="bg-zinc-900 border-zinc-800">
                 {CATEGORIES.map(({ value, label, icon: Icon, colour }) => (
-                  <SelectItem key={value} value={value} className="text-zinc-200 focus:bg-zinc-800 focus:text-white">
+                  <SelectItem
+                    key={value}
+                    value={value}
+                    className="text-zinc-200 focus:bg-zinc-800 focus:text-white"
+                  >
                     <span className="flex items-center gap-2">
                       <Icon className={cn("h-3.5 w-3.5", colour)} />
                       {label}
@@ -77,7 +85,10 @@ export function AddEntryForm({
           {/* Notes */}
           <div className="space-y-1.5">
             <Label className="text-zinc-400 text-xs">
-              Site notes <span className="text-zinc-600">(brief is fine — AI will expand)</span>
+              Site notes{" "}
+              <span className="text-zinc-600">
+                (brief is fine — AI will expand)
+              </span>
             </Label>
             <Textarea
               name="notes"
@@ -89,9 +100,7 @@ export function AddEntryForm({
             />
           </div>
 
-          {error && (
-            <p className="text-xs text-red-400">{error}</p>
-          )}
+          {error && <p className="text-xs text-red-400">{error}</p>}
 
           {/* Actions */}
           <div className="flex gap-2">
@@ -99,7 +108,10 @@ export function AddEntryForm({
               type="button"
               variant="ghost"
               className="flex-1 text-zinc-400 hover:text-white border border-zinc-800"
-              onClick={() => { setOpen(false); setError(null); }}
+              onClick={() => {
+                setOpen(false);
+                setError(null);
+              }}
               disabled={pending}
             >
               <X className="h-4 w-4 mr-1.5" />
@@ -110,7 +122,11 @@ export function AddEntryForm({
               className="flex-1 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
               disabled={pending || !category}
             >
-              {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add entry"}
+              {pending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                "Add entry"
+              )}
             </Button>
           </div>
         </form>

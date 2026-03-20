@@ -7,7 +7,7 @@ import { NextRequest } from "next/server";
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: Promise<{ diaryId: string }> }
+  { params }: { params: Promise<{ diaryId: string }> },
 ) {
   const { diaryId } = await params;
   const session = await auth();
@@ -59,7 +59,7 @@ export async function GET(
       weather: diary.weather,
       entries: diary.entries,
       generatedAt,
-    })
+    }),
   );
 
   const filename = `site-diary-${date}-${diary.project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`;

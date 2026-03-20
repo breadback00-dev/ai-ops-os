@@ -3,7 +3,11 @@ import { redirect } from "next/navigation";
 import { Sidebar } from "@/components/nav/sidebar";
 import { BottomNav } from "@/components/nav/bottom-nav";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
+export default async function AppLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const session = await auth();
 
   if (!session) redirect("/auth/sign-in");
@@ -14,9 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="flex min-h-screen bg-zinc-950">
       <Sidebar />
-      <main className="flex-1 flex flex-col pb-16 md:pb-0">
-        {children}
-      </main>
+      <main className="flex-1 flex flex-col pb-16 md:pb-0">{children}</main>
       <BottomNav />
     </div>
   );

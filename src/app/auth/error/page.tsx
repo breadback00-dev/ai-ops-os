@@ -34,8 +34,11 @@ function ErrorContent() {
           <p className="text-zinc-400 text-sm">{message}</p>
         </div>
 
-        <Button asChild className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold">
-          <Link href="/auth/sign-in">Try again</Link>
+        <Button
+          render={<Link href="/auth/sign-in" />}
+          className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
+        >
+          Try again
         </Button>
       </div>
     </div>

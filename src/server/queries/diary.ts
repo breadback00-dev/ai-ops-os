@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 export async function getDiaryWithEntries(
   projectId: string,
   organisationId: string,
-  date: string // YYYY-MM-DD
+  date: string, // YYYY-MM-DD
 ) {
   // Parse date safely — treat as UTC midnight to avoid timezone shifts
   const dateObj = new Date(`${date}T00:00:00.000Z`);
@@ -24,7 +24,11 @@ export async function getDiaryWithEntries(
 export type DiaryWithEntries = Awaited<ReturnType<typeof getDiaryWithEntries>>;
 export type DiaryEntry = NonNullable<DiaryWithEntries>["entries"][number];
 
-export async function getRecentDiaries(projectId: string, organisationId: string, limit = 30) {
+export async function getRecentDiaries(
+  projectId: string,
+  organisationId: string,
+  limit = 30,
+) {
   return prisma.siteDiary.findMany({
     where: { projectId, organisationId },
     orderBy: { date: "desc" },

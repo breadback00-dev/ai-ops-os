@@ -16,7 +16,8 @@ export async function createOrganisation({ name }: { name: string }) {
   if (!session?.user?.id) return { error: "Not authenticated" };
 
   const trimmed = name.trim();
-  if (trimmed.length < 2) return { error: "Company name must be at least 2 characters" };
+  if (trimmed.length < 2)
+    return { error: "Company name must be at least 2 characters" };
 
   const baseSlug = toSlug(trimmed);
   if (!baseSlug) return { error: "Invalid company name" };

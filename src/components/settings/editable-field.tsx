@@ -15,7 +15,9 @@ export function EditableField({
 }: {
   label: string;
   value: string;
-  action: (formData: FormData) => Promise<{ error?: string; success?: boolean }>;
+  action: (
+    formData: FormData,
+  ) => Promise<{ error?: string; success?: boolean }>;
   fieldName?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -31,7 +33,10 @@ export function EditableField({
     const data = new FormData(e.currentTarget);
     startTransition(async () => {
       const result = await action(data);
-      if (result?.error) { setError(result.error); return; }
+      if (result?.error) {
+        setError(result.error);
+        return;
+      }
       setEditing(false);
     });
   }
@@ -49,14 +54,30 @@ export function EditableField({
             className="bg-zinc-800 border-zinc-700 text-white focus-visible:ring-amber-500 h-9 text-sm"
             placeholder={placeholder}
           />
-          <Button type="submit" size="icon" variant="ghost"
+          <Button
+            type="submit"
+            size="icon"
+            variant="ghost"
             className="h-9 w-9 text-emerald-400 hover:text-emerald-300 shrink-0"
-            disabled={pending || draft.trim() === ""}>
-            {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+            disabled={pending || draft.trim() === ""}
+          >
+            {pending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Check className="h-4 w-4" />
+            )}
           </Button>
-          <Button type="button" size="icon" variant="ghost"
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
             className="h-9 w-9 text-zinc-500 hover:text-zinc-300 shrink-0"
-            onClick={() => { setDraft(value); setEditing(false); setError(null); }}>
+            onClick={() => {
+              setDraft(value);
+              setEditing(false);
+              setError(null);
+            }}
+          >
             <X className="h-4 w-4" />
           </Button>
           {error && <p className="text-xs text-red-400 shrink-0">{error}</p>}
@@ -65,8 +86,10 @@ export function EditableField({
         <div className="flex items-center gap-2 group">
           <p className="text-sm text-zinc-200">{value}</p>
           {!disabled && (
-            <button onClick={() => setEditing(true)}
-              className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-600 hover:text-zinc-300 p-0.5">
+            <button
+              onClick={() => setEditing(true)}
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-600 hover:text-zinc-300 p-0.5"
+            >
               <Pencil className="h-3.5 w-3.5" />
             </button>
           )}

@@ -14,7 +14,8 @@ export async function updateOrganisationName(formData: FormData) {
   }
 
   const name = (formData.get("name") as string)?.trim();
-  if (!name || name.length < 2) return { error: "Name must be at least 2 characters" };
+  if (!name || name.length < 2)
+    return { error: "Name must be at least 2 characters" };
 
   await prisma.organisation.update({
     where: { id: session.user.organisationId },

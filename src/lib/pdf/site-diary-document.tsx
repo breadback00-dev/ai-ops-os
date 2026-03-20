@@ -41,8 +41,16 @@ const s = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: COLOURS.amber,
   },
-  brandName: { fontSize: 11, fontFamily: "Helvetica-Bold", color: COLOURS.amber },
-  docTitle: { fontSize: 18, fontFamily: "Helvetica-Bold", color: COLOURS.black },
+  brandName: {
+    fontSize: 11,
+    fontFamily: "Helvetica-Bold",
+    color: COLOURS.amber,
+  },
+  docTitle: {
+    fontSize: 18,
+    fontFamily: "Helvetica-Bold",
+    color: COLOURS.black,
+  },
 
   // ── Project info grid ───────────────────────────────────
   infoGrid: {
@@ -55,7 +63,12 @@ const s = StyleSheet.create({
   },
   infoCol: { flex: 1, gap: 6 },
   infoRow: { flexDirection: "row", gap: 4 },
-  infoLabel: { fontFamily: "Helvetica-Bold", color: COLOURS.midGrey, width: 56, fontSize: 8 },
+  infoLabel: {
+    fontFamily: "Helvetica-Bold",
+    color: COLOURS.midGrey,
+    width: 56,
+    fontSize: 8,
+  },
   infoValue: { flex: 1, color: COLOURS.darkGrey },
 
   // ── Category section ────────────────────────────────────
@@ -87,7 +100,11 @@ const s = StyleSheet.create({
     marginTop: 4,
     marginBottom: 2,
   },
-  aiText: { color: COLOURS.darkGrey, lineHeight: 1.5, fontFamily: "Helvetica-Oblique" },
+  aiText: {
+    color: COLOURS.darkGrey,
+    lineHeight: 1.5,
+    fontFamily: "Helvetica-Oblique",
+  },
 
   // ── Footer ──────────────────────────────────────────────
   footer: {
@@ -150,7 +167,13 @@ export type SiteDiaryDocumentProps = {
   generatedAt: string;
 };
 
-function InfoRow({ label, value }: { label: string; value: string | null | undefined }) {
+function InfoRow({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | null | undefined;
+}) {
   if (!value) return null;
   return (
     <View style={s.infoRow}>
@@ -168,13 +191,16 @@ export function SiteDiaryDocument({
   entries,
   generatedAt,
 }: SiteDiaryDocumentProps) {
-  const formattedDate = new Date(`${date}T00:00:00.000Z`).toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const formattedDate = new Date(`${date}T00:00:00.000Z`).toLocaleDateString(
+    "en-GB",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    },
+  );
 
   // Group entries by category, preserving display order
   const grouped = CATEGORY_ORDER.reduce(
@@ -183,7 +209,7 @@ export function SiteDiaryDocument({
       if (items.length > 0) acc[cat] = items;
       return acc;
     },
-    {} as Record<DiaryCategory, DiaryEntryData[]>
+    {} as Record<DiaryCategory, DiaryEntryData[]>,
   );
 
   return (
@@ -215,11 +241,19 @@ export function SiteDiaryDocument({
         {/* Entries by category */}
         {Object.entries(grouped).map(([cat, catEntries]) => (
           <View key={cat} style={s.section} wrap={false}>
-            <Text style={s.sectionHeader}>{CATEGORY_LABELS[cat as DiaryCategory]}</Text>
+            <Text style={s.sectionHeader}>
+              {CATEGORY_LABELS[cat as DiaryCategory]}
+            </Text>
             {catEntries.map((entry) => (
               <View key={entry.id} style={s.entry}>
                 {entry.worker && (
-                  <Text style={{ fontSize: 7.5, color: COLOURS.midGrey, marginBottom: 2 }}>
+                  <Text
+                    style={{
+                      fontSize: 7.5,
+                      color: COLOURS.midGrey,
+                      marginBottom: 2,
+                    }}
+                  >
                     {entry.worker.name}
                   </Text>
                 )}
@@ -242,7 +276,9 @@ export function SiteDiaryDocument({
           </Text>
           <Text
             style={s.pageNumber}
-            render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+            render={({ pageNumber, totalPages }) =>
+              `Page ${pageNumber} of ${totalPages}`
+            }
           />
         </View>
       </Page>

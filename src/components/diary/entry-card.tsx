@@ -6,7 +6,13 @@ import { enhanceEntry } from "@/server/actions/ai";
 import { deleteEntry } from "@/server/actions/diary";
 import type { DiaryEntry } from "@/server/queries/diary";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Trash2, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+import {
+  Sparkles,
+  Trash2,
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function EntryCard({
@@ -29,7 +35,8 @@ export function EntryCard({
   function handleEnhance() {
     startEnhance(async () => {
       const result = await enhanceEntry(entry.id, projectId, date);
-      if ("aiEnhanced" in result && result.aiEnhanced) setEnhanced(result.aiEnhanced);
+      if ("aiEnhanced" in result && result.aiEnhanced)
+        setEnhanced(result.aiEnhanced);
     });
   }
 
@@ -41,12 +48,19 @@ export function EntryCard({
   }
 
   return (
-    <div className={cn("bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3", deleting && "opacity-50")}>
+    <div
+      className={cn(
+        "bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-3",
+        deleting && "opacity-50",
+      )}
+    >
       {/* Category + actions */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Icon className={cn("h-4 w-4 shrink-0", meta.colour)} />
-          <span className="text-xs font-medium text-zinc-400">{meta.label}</span>
+          <span className="text-xs font-medium text-zinc-400">
+            {meta.label}
+          </span>
           {entry.worker && (
             <span className="text-xs text-zinc-600">· {entry.worker.name}</span>
           )}
@@ -93,10 +107,16 @@ export function EntryCard({
           >
             <Sparkles className="h-3 w-3" />
             AI enhanced
-            {expanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+            {expanded ? (
+              <ChevronUp className="h-3 w-3" />
+            ) : (
+              <ChevronDown className="h-3 w-3" />
+            )}
           </button>
           {expanded && (
-            <p className="text-sm text-zinc-300 leading-relaxed italic">{enhanced}</p>
+            <p className="text-sm text-zinc-300 leading-relaxed italic">
+              {enhanced}
+            </p>
           )}
         </div>
       )}

@@ -10,14 +10,20 @@ const anthropic = createAnthropic({
   apiKey: process.env.ANTHROPIC_API_KEY!,
 });
 
-export async function enhanceEntry(entryId: string, projectId: string, date: string) {
+export async function enhanceEntry(
+  entryId: string,
+  projectId: string,
+  date: string,
+) {
   const session = await auth();
   if (!session?.user?.organisationId) return { error: "Not authenticated" };
 
   const entry = await prisma.siteDiaryEntry.findFirst({
     where: { id: entryId, organisationId: session.user.organisationId },
     include: {
-      siteDiary: { include: { project: { select: { name: true, siteAddress: true } } } },
+      siteDiary: {
+        include: { project: { select: { name: true, siteAddress: true } } },
+      },
     },
   });
 

@@ -3,13 +3,20 @@ import { prisma } from "@/lib/prisma";
 import { EditableField } from "@/components/settings/editable-field";
 import { WorkersSection } from "@/components/settings/workers-section";
 import { SignOutButton } from "@/components/settings/sign-out-button";
-import { updateOrganisationName, updateProfileName } from "@/server/actions/settings";
+import {
+  updateOrganisationName,
+  updateProfileName,
+} from "@/server/actions/settings";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Building2, Users, UserCircle, HardHat } from "lucide-react";
 
-function Section({ icon: Icon, title, children }: {
+function Section({
+  icon: Icon,
+  title,
+  children,
+}: {
   icon: React.ElementType;
   title: string;
   children: React.ReactNode;
@@ -54,7 +61,9 @@ export default async function SettingsPage() {
     }),
     prisma.organisationMember.findMany({
       where: { organisationId: session!.user.organisationId! },
-      include: { user: { select: { id: true, name: true, email: true, image: true } } },
+      include: {
+        user: { select: { id: true, name: true, email: true, image: true } },
+      },
       orderBy: { createdAt: "asc" },
     }),
   ]);
@@ -72,7 +81,6 @@ export default async function SettingsPage() {
 
       <div className="flex-1 px-4 py-6 md:px-6">
         <div className="max-w-xl mx-auto space-y-8">
-
           {/* ── Profile ────────────────────────────────────────────── */}
           <Section icon={UserCircle} title="Your profile">
             <div className="flex items-center gap-3">
@@ -123,8 +131,13 @@ export default async function SettingsPage() {
             <ul className="space-y-3">
               {members.map((m) => {
                 const initials = m.user.name
-                  ? m.user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
-                  : m.user.email?.charAt(0).toUpperCase() ?? "?";
+                  ? m.user.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .toUpperCase()
+                      .slice(0, 2)
+                  : (m.user.email?.charAt(0).toUpperCase() ?? "?");
 
                 return (
                   <li key={m.id} className="flex items-center gap-3">
@@ -139,7 +152,9 @@ export default async function SettingsPage() {
                         {m.user.name ?? m.user.email}
                       </p>
                       {m.user.name && (
-                        <p className="text-xs text-zinc-500 truncate">{m.user.email}</p>
+                        <p className="text-xs text-zinc-500 truncate">
+                          {m.user.email}
+                        </p>
                       )}
                     </div>
                     <Badge
@@ -154,19 +169,22 @@ export default async function SettingsPage() {
             </ul>
             <Separator className="bg-zinc-800" />
             <p className="text-xs text-zinc-600">
-              To invite someone, share your sign-in link — they'll be added to your company on first sign-in.{" "}
-              <span className="text-zinc-500">Full invite flow coming soon.</span>
+              To invite someone, share your sign-in link — they'll be added to
+              your company on first sign-in.{" "}
+              <span className="text-zinc-500">
+                Full invite flow coming soon.
+              </span>
             </p>
           </Section>
 
           {/* ── Site workers ───────────────────────────────────────── */}
           <Section icon={HardHat} title="Site workers">
             <p className="text-xs text-zinc-500 -mt-1">
-              Workers can be tagged in site diary entries. These are your on-site operatives — separate from your app account users.
+              Workers can be tagged in site diary entries. These are your
+              on-site operatives — separate from your app account users.
             </p>
             <WorkersSection initialWorkers={workers} />
           </Section>
-
         </div>
       </div>
     </div>
