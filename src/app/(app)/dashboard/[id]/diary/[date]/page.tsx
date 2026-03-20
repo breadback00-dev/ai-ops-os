@@ -1,12 +1,13 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
-import { getDiaryWithEntries } from "@/server/queries/diary";
+import { getDiaryWithEntries, type DiaryEntry } from "@/server/queries/diary";
 import { EntryCard } from "@/components/diary/entry-card";
 import { AddEntryForm } from "@/components/diary/add-entry-form";
 import { DiaryDateNav } from "@/components/diary/diary-date-nav";
-import { ArrowLeft, Cloud, BookOpen, Download } from "lucide-react";
+import { ArrowLeft, BookOpen, Download } from "lucide-react";
 import Link from "next/link";
+import { WeatherAutoFill } from "@/components/diary/weather-auto-fill";
 
 export default async function DiaryPage({
   params,
@@ -21,21 +22,20 @@ export default async function DiaryPage({
 
   const project = await prisma.project.findFirst({
     where: { id: projectId, organisationId: session!.user.organisationId! },
-    select: { id: true, name: true },
+    select: { id: true, name: true, siteAddress: true },
   });
   if (!project) notFound();
 
   const diary = await getDiaryWithEntries(projectId, session!.user.organisationId!, date);
 
-  const grouped =
-    diary?.entries.reduce(
-      (acc, entry) => {
-        if (!acc[entry.category]) acc[entry.category] = [];
-        acc[entry.category].push(entry);
-        return acc;
-      },
-      {} as Record<string, typeof diary.entries>
-    ) ?? {};
+  const grouped = (diary?.entries ?? []).reduce<Record<string, DiaryEntry[]>>(
+    (acc, entry) => {
+      if (!acc[entry.category]) acc[entry.category] = [];
+      acc[entry.category].push(entry);
+      return acc;
+    },
+    {}
+  );
 
   const totalEntries = diary?.entries.length ?? 0;
 
@@ -69,12 +69,13 @@ export default async function DiaryPage({
           {/* Row 2: date navigation + weather */}
           <div className="flex items-center justify-between gap-2 pl-6">
             <DiaryDateNav projectId={projectId} date={date} />
-            {diary?.weather && (
-              <span className="flex items-center gap-1 text-xs text-zinc-500 shrink-0">
-                <Cloud className="h-3.5 w-3.5" />
-                {diary.weather}
-              </span>
-            )}
+            <WeatherAutoFill
+              diaryId={diary?.id ?? null}
+              currentWeather={diary?.weather ?? null}
+              projectId={projectId}
+              date={date}
+              siteAddress={project.siteAddress ?? null}
+            />
           </div>
         </div>
       </header>

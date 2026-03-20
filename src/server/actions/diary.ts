@@ -53,13 +53,15 @@ export async function updateWeather(formData: FormData) {
 
   const diaryId = formData.get("diaryId") as string;
   const weather = (formData.get("weather") as string)?.trim() || null;
+  const projectId = formData.get("projectId") as string | null;
+  const date = formData.get("date") as string | null;
 
   await prisma.siteDiary.updateMany({
     where: { id: diaryId, organisationId: session.user.organisationId },
     data: { weather },
   });
 
-  revalidatePath("/dashboard");
+  if (projectId && date) revalidatePath(`/dashboard/${projectId}/diary/${date}`);
   return { success: true };
 }
 
