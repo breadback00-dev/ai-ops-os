@@ -103,12 +103,14 @@ export default async function ProjectPage({
           <div className="grid grid-cols-2 gap-3">
             <Button
               render={<Link href={`/dashboard/${id}/diary/today`} />}
+              nativeButton={false}
               className="h-12 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
             >
               Today&apos;s diary
             </Button>
             <Button
               render={<Link href={`/dashboard/${id}/costs`} />}
+              nativeButton={false}
               variant="outline"
               className="h-12 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white"
             >
@@ -117,6 +119,7 @@ export default async function ProjectPage({
             </Button>
             <Button
               render={<Link href={`/dashboard/${id}/documents`} />}
+              nativeButton={false}
               variant="outline"
               className="h-12 col-span-2 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white"
             >

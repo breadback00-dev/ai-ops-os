@@ -99,6 +99,7 @@ export default function NewProjectPage() {
             <div className="flex gap-3">
               <Button
                 render={<Link href="/dashboard" />}
+                nativeButton={false}
                 variant="outline"
                 className="flex-1 border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white"
               >

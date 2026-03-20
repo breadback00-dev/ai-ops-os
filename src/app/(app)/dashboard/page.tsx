@@ -24,6 +24,7 @@ export default async function DashboardPage() {
           <h1 className="text-lg font-semibold text-white">Projects</h1>
           <Button
             render={<Link href="/dashboard/new" />}
+            nativeButton={false}
             size="sm"
             className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
           >
@@ -115,6 +116,7 @@ function EmptyState() {
       </div>
       <Button
         render={<Link href="/dashboard/new" />}
+        nativeButton={false}
         className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold mt-2"
       >
         <Plus className="h-4 w-4 mr-1" />

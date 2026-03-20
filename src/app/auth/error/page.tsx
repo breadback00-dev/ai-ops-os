@@ -36,6 +36,7 @@ function ErrorContent() {
 
         <Button
           render={<Link href="/auth/sign-in" />}
+          nativeButton={false}
           className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold"
         >
           Try again
