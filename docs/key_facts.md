@@ -9,9 +9,9 @@
 DATABASE_URL=               # Neon PostgreSQL connection string (pooled)
 DATABASE_URL_UNPOOLED=      # Neon direct connection (for migrations)
 
-# Auth
-NEXTAUTH_URL=               # e.g. http://localhost:3000
-NEXTAUTH_SECRET=            # generate: openssl rand -base64 32
+# Auth (NextAuth v5 — different names from v4)
+AUTH_SECRET=                # generate: npx auth secret  (was NEXTAUTH_SECRET in v4)
+# AUTH_URL not needed in dev — Next.js infers it automatically
 
 # AI
 ANTHROPIC_API_KEY=          # Anthropic console
