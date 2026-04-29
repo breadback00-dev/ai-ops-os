@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FolderOpen, FileText, Settings } from "lucide-react";
+import { BookOpen, FolderOpen, FileText, Settings, HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Projects", icon: FolderOpen },
   { href: "/diary", label: "Diary", icon: BookOpen },
   { href: "/reports", label: "Reports", icon: FileText },
+  { href: "/guide", label: "Guide", icon: HelpCircle },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

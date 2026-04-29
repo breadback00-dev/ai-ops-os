@@ -1,27 +1,33 @@
 import { prisma } from "@/lib/prisma";
-import type { CostCategory } from "@prisma/client";
 
 export async function getCostItems(projectId: string, organisationId: string) {
-  const items = await prisma.costItem.findMany({
+  const rawItems = await prisma.costItem.findMany({
     where: { projectId, organisationId },
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],
   });
 
-  // Compute totals per category
-  const byCategory = items.reduce(
-    (acc, item) => {
-      if (!acc[item.category]) acc[item.category] = [];
-      acc[item.category].push(item);
-      return acc;
-    },
-    {} as Record<CostCategory, typeof items>,
-  );
+  // Convert Prisma Decimal objects to plain numbers for Client Components
+  const items = rawItems.map((item) => ({
+    ...item,
+    quantity: Number(item.quantity),
+    unitCost: Number(item.unitCost),
+    total: Number(item.total),
+  }));
 
-  const grandTotal = items.reduce((sum, item) => sum + Number(item.total), 0);
+  type PlainItem = (typeof items)[number];
+
+  // Compute totals per category
+  const byCategory: Record<string, PlainItem[]> = {};
+  for (const item of items) {
+    if (!byCategory[item.category]) byCategory[item.category] = [];
+    byCategory[item.category].push(item);
+  }
+
+  const grandTotal = items.reduce((sum: number, item) => sum + item.total, 0);
 
   const categoryTotals = Object.entries(byCategory).map(([cat, catItems]) => ({
-    category: cat as CostCategory,
-    total: catItems.reduce((sum, i) => sum + Number(i.total), 0),
+    category: cat,
+    total: catItems.reduce((sum: number, i) => sum + i.total, 0),
     count: catItems.length,
   }));
 
@@ -31,3 +37,4 @@ export async function getCostItems(projectId: string, organisationId: string) {
 export type CostItemRow = Awaited<
   ReturnType<typeof getCostItems>
 >["items"][number];
+

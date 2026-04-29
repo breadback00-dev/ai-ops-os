@@ -98,7 +98,7 @@ export async function generateCDMPlan(projectId: string) {
       : "Not specified";
 
     const { object } = await generateObject({
-      model: anthropic(process.env.AI_MODEL ?? "claude-opus-4-6"),
+      model: anthropic(process.env.AI_MODEL ?? "claude-sonnet-4-20250514"),
       schema: cppSchema,
       system: `You are an expert in UK construction law and CDM 2015 (Construction Design and Management Regulations 2015).
 You write concise, professional Construction Phase Plans for small-to-medium construction contractors.

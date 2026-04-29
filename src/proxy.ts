@@ -10,12 +10,10 @@ export default function proxy(req: NextRequest) {
     pathname.startsWith("/api/auth") ||
     pathname === "/";
 
-  // Check for NextAuth session cookie directly to avoid loading Prisma in the Edge runtime.
-  // This fixes the PrismaClientConstructorValidationError.
-  // Actual auth validation happens securely in Node.js server components (e.g., app/layout.tsx).
+  // Auth.js v5 uses "authjs.session-token" (not the v4 "next-auth.session-token")
   const hasSession =
-    req.cookies.has("next-auth.session-token") ||
-    req.cookies.has("__Secure-next-auth.session-token");
+    req.cookies.has("authjs.session-token") ||
+    req.cookies.has("__Secure-authjs.session-token");
 
   if (!isPublic && !hasSession) {
     return NextResponse.redirect(new URL("/auth/sign-in", req.url));
